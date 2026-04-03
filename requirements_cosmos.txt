@@ -1,0 +1,181 @@
+accelerate==1.11.0
+aiohappyeyeballs==2.6.1
+aiohttp==3.13.1
+aiosignal==1.4.0
+annotated-doc==0.0.2
+annotated-types==0.7.0
+anyio==4.11.0
+astor==0.8.1
+async-timeout==5.0.1
+attrs==25.4.0
+av==16.0.1
+blake3==1.0.8
+brotlicffi @ file:///home/conda/feedstock_root/build_artifacts/brotlicffi_1756818847618/work
+cachetools==6.2.1
+cbor2==5.7.0
+certifi @ file:///home/task_175978570070155/conda-bld/certifi_1759786060979/work/certifi
+cffi @ file:///home/task_176009709504386/conda-bld/cffi_1760098027699/work
+charset-normalizer==3.4.4
+click==8.2.1
+cloudpickle==3.1.1
+compressed-tensors==0.11.0
+contourpy==1.3.2
+-e git+https://github.com/Summer72Wang/cosmos-reason1.git@583e7b13a3f2a4ea3593d20ceafdec6febfe9a92#egg=cosmos_reason1_utils&subdirectory=cosmos_reason1_utils
+cupy-cuda12x==13.6.0
+cycler @ file:///home/conda/feedstock_root/build_artifacts/cycler_1733332471406/work
+decord==0.6.0
+depyf==0.19.0
+descartes==1.1.0
+dill==0.4.0
+diskcache==5.6.3
+distro==1.9.0
+dnspython==2.8.0
+einops==0.8.1
+email-validator==2.3.0
+exceptiongroup==1.3.0
+fastapi==0.120.0
+fastapi-cli==0.0.14
+fastapi-cloud-cli==0.3.1
+fastrlock==0.8.3
+filelock @ file:///croot/filelock_1744281381737/work
+fire==0.7.1
+fonttools @ file:///home/conda/feedstock_root/build_artifacts/fonttools_1759187078489/work
+frozendict==2.4.6
+frozenlist==1.8.0
+fsspec==2025.9.0
+gguf==0.17.1
+gmpy2 @ file:///croot/gmpy2_1738085463648/work
+h11==0.16.0
+hf-xet==1.1.10
+httpcore==1.0.9
+httptools==0.7.1
+httpx==0.28.1
+huggingface-hub==0.36.0
+idna @ file:///home/conda/feedstock_root/build_artifacts/idna_1760286409563/work
+interegular==0.3.3
+Jinja2 @ file:///croot/jinja2_1741710844255/work
+jiter==0.11.1
+joblib @ file:///home/conda/feedstock_root/build_artifacts/joblib_1756321760188/work
+jsonschema==4.25.1
+jsonschema-specifications==2025.9.1
+kiwisolver @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_kiwisolver_1756467543/work
+lark==1.2.2
+llguidance==0.7.30
+llvmlite==0.44.0
+lm-format-enforcer==0.11.3
+markdown-it-py==4.0.0
+MarkupSafe @ file:///croot/markupsafe_1738584038848/work
+matplotlib @ file:///home/conda/feedstock_root/build_artifacts/matplotlib-suite_1661439866112/work
+mdurl==0.1.2
+mistral_common==1.8.5
+mkl-service==2.4.0
+mpmath @ file:///croot/mpmath_1690848262763/work
+msgpack==1.1.2
+msgspec==0.19.0
+multidict==6.7.0
+munkres==1.1.4
+networkx @ file:///home/conda/feedstock_root/build_artifacts/networkx_1728631323331/work
+ninja==1.13.0
+numba==0.61.2
+numpy @ file:///home/conda/feedstock_root/build_artifacts/numpy_1687808312889/work
+nuscenes-devkit==1.1.11
+nvidia-cublas-cu12==12.8.4.1
+nvidia-cuda-cupti-cu12==12.8.90
+nvidia-cuda-nvrtc-cu12==12.8.93
+nvidia-cuda-runtime-cu12==12.8.90
+nvidia-cudnn-cu12==9.10.2.21
+nvidia-cufft-cu12==11.3.3.83
+nvidia-cufile-cu12==1.13.1.3
+nvidia-curand-cu12==10.3.9.90
+nvidia-cusolver-cu12==11.7.3.90
+nvidia-cusparse-cu12==12.5.8.93
+nvidia-cusparselt-cu12==0.7.1
+nvidia-nccl-cu12==2.27.3
+nvidia-nvjitlink-cu12==12.8.93
+nvidia-nvtx-cu12==12.8.90
+openai==2.6.0
+openai-harmony==0.0.4
+opencv-python==4.11.0.86
+opencv-python-headless==4.12.0.88
+outlines_core==0.2.11
+packaging @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_packaging_1745345660/work
+parameterized==0.9.0
+partial-json-parser==0.2.1.1.post6
+pillow==12.0.0
+platformdirs @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_platformdirs_1759953252/work
+pooch @ file:///home/conda/feedstock_root/build_artifacts/pooch_1754941678315/work
+prometheus-fastapi-instrumentator==7.1.0
+prometheus_client==0.23.1
+propcache==0.4.1
+protobuf==6.33.0
+psutil==7.1.1
+py-cpuinfo==9.0.0
+pybase64==1.4.2
+pycocotools @ file:///home/conda/feedstock_root/build_artifacts/pycocotools_1760362894623/work
+pycountry==24.6.1
+pycparser @ file:///home/task_175749556993857/conda-bld/pycparser_1757496041120/work
+pydantic==2.12.3
+pydantic-extra-types==2.10.6
+pydantic_core==2.41.4
+Pygments==2.19.2
+pyparsing @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_pyparsing_1758436411/work
+PyQt5==5.12.3
+PyQt5_sip==4.19.18
+PyQtChart==5.12
+PyQtWebEngine==5.12.1
+pyquaternion==0.9.9
+PySocks @ file:///home/conda/feedstock_root/build_artifacts/pysocks_1733217236728/work
+python-dateutil @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_python-dateutil_1751104122/work
+python-dotenv==1.1.1
+python-json-logger==4.0.0
+python-multipart==0.0.20
+PyYAML @ file:///croot/pyyaml_1728657952215/work
+pyzmq==27.1.0
+-e git+https://github.com/QwenLM/Qwen2-VL.git@005de16ac8cc32f3d21cdb5be5bbafaa307f87d0#egg=qwen_vl_utils&subdirectory=qwen-vl-utils
+ray==2.50.1
+referencing==0.37.0
+regex==2025.10.23
+requests @ file:///croot/requests_1756709366904/work
+rich==14.2.0
+rich-toolkit==0.15.1
+rignore==0.7.1
+rpds-py==0.28.0
+safetensors==0.6.2
+scikit-learn @ file:///home/conda/feedstock_root/build_artifacts/scikit-learn_1701931992027/work
+scipy @ file:///home/conda/feedstock_root/build_artifacts/scipy-split_1683900262125/work/base/dist/scipy-1.10.1-cp310-cp310-linux_x86_64.whl#sha256=b888affdeaa173fb719df0d12fc9d171eff704eaa2c14a5889e0f4bc5054d43e
+sentencepiece==0.2.1
+sentry-sdk==2.42.1
+setproctitle==1.3.7
+Shapely @ file:///home/conda/feedstock_root/build_artifacts/shapely_1668517935834/work
+shellingham==1.5.4
+six @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_six_1753199211/work
+sniffio==1.3.1
+soundfile==0.13.1
+soxr==1.0.0
+starlette==0.48.0
+sympy==1.14.0
+termcolor==3.1.0
+threadpoolctl @ file:///home/conda/feedstock_root/build_artifacts/threadpoolctl_1741878222898/work
+tiktoken==0.12.0
+timm==1.0.20
+tokenizers==0.22.1
+torch==2.8.0
+torchaudio==2.8.0
+torchvision==0.23.0
+tornado @ file:///home/conda/feedstock_root/build_artifacts/tornado_1756854848849/work
+tqdm==4.67.1
+transformers==4.57.1
+triton==3.4.0
+typer==0.20.0
+typing-inspection==0.4.2
+typing_extensions @ file:///croot/typing_extensions_1756280817316/work
+unicodedata2 @ file:///home/conda/feedstock_root/build_artifacts/unicodedata2_1756494453687/work
+urllib3 @ file:///croot/urllib3_1750775463400/work
+uvicorn==0.38.0
+uvloop==0.22.1
+vllm==0.11.0
+watchfiles==1.1.1
+websockets==15.0.1
+xformers==0.0.32.post1
+xgrammar==0.1.25
+yarl==1.22.0
