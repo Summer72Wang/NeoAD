@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeoAD: Drive Like Humans, Plan Like Machines (CVPR 2026 Workshops, Best Student Paper Award)</title>
+<meta name="description" content="NeoAD is an autonomous driving planner that encodes human-like physical common sense (Cosmos-Reason1 attention-object tokens) and safety awareness (an STL robustness map) as explicit, auditable planning tokens on top of BEV features. Oral and Best Student Paper Award at the AUTOPILOT Workshop, CVPR 2026.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NeoAD: Drive Like Humans, Plan Like Machines">
+<meta property="og:description" content="An explicit sense and safety aware autonomous driving framework. CVPR 2026 Workshops (AUTOPILOT), oral, Best Student Paper Award.">
+<meta property="og:url" content="https://summer72wang.github.io/NeoAD/">
+<meta property="og:image" content="https://summer72wang.github.io/NeoAD/static/images/social_preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="static/images/logo_mark.png">
+<link rel="apple-touch-icon" href="static/images/logo_mark.png">
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --wash: #f8fafc;
+    --blue: #1d63c4;
+    --sky: #2b8fe0;
+    --teal: #12a89a;
+    --pink: #b5179e;
+    --gold-ink: #92400e;
+    --gold-line: #d97706;
+    --gold-wash: #fef3c7;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: #fff;
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); }
+
+  /* top bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,.88); backdrop-filter: saturate(180%) blur(10px); -webkit-backdrop-filter: saturate(180%) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar .inner { max-width: 1040px; margin: 0 auto; padding: 0 24px; height: 52px; display: flex; align-items: center; gap: 20px; }
+  .topbar .mark { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
+  .topbar .mark img { width: 28px; height: 28px; }
+  .topbar nav { display: flex; gap: 18px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+  .topbar nav::-webkit-scrollbar { display: none; }
+  .topbar nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 600; white-space: nowrap; }
+  .topbar nav a:hover { color: var(--blue); }
+
+  main { max-width: 1040px; margin: 0 auto; padding: 0 24px 64px; }
+
+  /* hero */
+  header.hero { text-align: center; padding: 40px 0 8px; }
+  .logo { width: 150px; height: auto; }
+  h1 {
+    font-size: clamp(26px, 3.6vw, 40px);
+    line-height: 1.2;
+    margin: 18px auto 16px;
+    max-width: 900px;
+    letter-spacing: -0.015em;
+  }
+  h1 .sub { display: block; font-size: .62em; font-weight: 600; color: var(--muted); margin-top: 8px; letter-spacing: -0.005em; }
+  .authors { font-size: 19px; margin: 0; }
+  .authors span { white-space: nowrap; margin: 0 9px; display: inline-block; }
+  .affil { color: var(--muted); margin: 4px 0 0; }
+  .pills { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 14px; border-radius: 999px; font-weight: 700; font-size: 15px; letter-spacing: .01em;
+    background: linear-gradient(90deg, rgba(18,168,154,.12), rgba(29,99,196,.12)); color: var(--blue);
+    text-decoration: none;
+  }
+  .pill.award { background: var(--gold-wash); color: var(--gold-ink); box-shadow: inset 0 0 0 1.5px var(--gold-line); }
+  .pill svg { width: 17px; height: 17px; fill: currentColor; }
+  .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px; border-radius: 999px;
+    background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; font-size: 16px;
+    transition: transform .12s ease, background .12s ease;
+  }
+  .btn:hover { background: var(--blue); transform: translateY(-1px); }
+  .btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+  /* award banner */
+  .award-card {
+    margin: 36px auto 0; max-width: 860px;
+    display: flex; gap: 18px; align-items: center;
+    padding: 18px 22px; border-radius: var(--radius);
+    background: linear-gradient(100deg, #fffbeb, #fef3c7 60%, #fde68a);
+    border: 1px solid #f6d38a;
+  }
+  .award-card .trophy { flex: none; width: 52px; height: 52px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 1px 0 #f6d38a; }
+  .award-card .trophy svg { width: 30px; height: 30px; fill: var(--gold-line); }
+  .award-card strong { display: block; font-size: 19px; color: var(--gold-ink); line-height: 1.35; }
+  .award-card span { color: #78350f; font-size: 15.5px; line-height: 1.5; display: block; }
+  .award-card a { color: #78350f; }
+
+  section { margin-top: 64px; }
+  h2 {
+    font-size: 27px; line-height: 1.25; margin: 0 0 18px; text-align: center;
+    letter-spacing: -0.01em;
+  }
+  h2::after {
+    content: ""; display: block; width: 56px; height: 3px; margin: 10px auto 0; border-radius: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--blue));
+  }
+  h3 { font-size: 20px; margin: 34px 0 10px; letter-spacing: -0.005em; }
+  p { margin: 0 0 14px; }
+  .lead { font-size: 18.5px; color: #1e293b; text-align: center; max-width: 820px; margin: 0 auto 22px; }
+  .abstract p { text-align: justify; hyphens: auto; }
+  figure { margin: 0; }
+  figure a { display: block; }
+  figure img { width: 100%; height: auto; display: block; border-radius: var(--radius); }
+  figure.framed img { border: 1px solid var(--line); background: #fff; }
+  figcaption { color: var(--muted); font-size: 15px; text-align: center; margin-top: 10px; }
+  .gap { margin-top: 26px; }
+
+  /* method cards */
+  .cards { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+  .cards li { background: var(--wash); border: 1px solid var(--line); border-top: 4px solid var(--c, var(--blue)); border-radius: var(--radius); padding: 16px 18px 14px; }
+  .cards .tag { font-size: 12.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--c, var(--blue)); }
+  .cards h4 { margin: 2px 0 8px; font-size: 18px; }
+  .cards p { font-size: 15.5px; color: #334155; margin: 0 0 8px; }
+  .cards .c1 { --c: var(--pink); }
+  .cards .c2 { --c: var(--sky); }
+  .cards .c3 { --c: var(--teal); }
+  .formula {
+    font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", Georgia, serif;
+    font-size: 16.5px; background: #fff; border: 1px solid var(--line); border-radius: 8px;
+    padding: 8px 12px; margin: 4px 0 10px; overflow-x: auto; line-height: 1.7; color: var(--ink);
+  }
+  .formula sub { font-size: .72em; }
+  .formula span { display: block; white-space: nowrap; }
+
+  /* highlights */
+  .highlights { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); }
+  .highlights li { background: var(--wash); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  .highlights .num { display: block; font-size: 30px; font-weight: 800; color: var(--blue); line-height: 1.15; letter-spacing: -.01em; }
+  .highlights .vs { font-size: 15px; font-weight: 600; color: var(--muted); }
+  .highlights .what { display: block; font-size: 15px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+
+  /* tables */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); margin-top: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 7px 11px; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { background: var(--wash); font-weight: 700; color: #334155; }
+  thead tr:first-child th { border-bottom: 1px solid var(--line); }
+  tbody tr:last-child td { border-bottom: none; }
+  tr.group td { background: #f1f5f9; color: var(--muted); font-size: 12.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  tr.ours td { background: #eaf3ff; font-weight: 700; }
+  tr.ref td { color: var(--muted); font-style: italic; }
+  .best { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; text-decoration-color: var(--blue); }
+  .tnote { color: var(--muted); font-size: 14px; margin: 8px 2px 0; }
+  details { margin-top: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+  details > summary { cursor: pointer; padding: 11px 16px; font-weight: 600; color: var(--blue); list-style: none; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::before { content: "\25B8"; display: inline-block; margin-right: 8px; transition: transform .15s ease; }
+  details[open] > summary::before { transform: rotate(90deg); }
+  details .table-wrap { border: none; border-top: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius); margin: 0; }
+  .two { display: grid; gap: 8px; grid-template-columns: 1fr; }
+
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .steps li { counter-increment: s; position: relative; padding: 12px 16px 12px 54px; background: var(--wash); border: 1px solid var(--line); border-radius: var(--radius); }
+  .steps li::before { content: counter(s); position: absolute; left: 16px; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; background: #f1f5f9; padding: 1px 5px; border-radius: 5px; }
+
+  .bib { position: relative; }
+  pre {
+    background: var(--wash); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 20px; overflow-x: auto; font-size: 14px; line-height: 1.5; margin: 0;
+  }
+  .copy {
+    position: absolute; top: 10px; right: 10px; border: 1px solid var(--line); background: #fff;
+    border-radius: 8px; padding: 4px 10px; font-size: 13px; cursor: pointer; color: var(--muted);
+  }
+  .copy:hover { color: var(--ink); }
+  .ack { text-align: center; max-width: 860px; margin: 0 auto; }
+  .ack .fine { color: var(--muted); font-size: 14.5px; }
+  footer { border-top: 1px solid var(--line); margin-top: 64px; padding: 24px; text-align: center; color: var(--muted); font-size: 14px; }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .abstract p { text-align: left; }
+    .award-card { flex-direction: column; text-align: center; }
+    .two { grid-template-columns: 1fr; }
+    .topbar nav { gap: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="inner">
+    <a class="mark" href="#top"><img src="static/images/logo_mark.png" alt="" width="28" height="28">NeoAD</a>
+    <nav aria-label="Sections">
+      <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#qualitative">Qualitative</a>
+      <a href="#code">Code</a>
+      <a href="#citation">Citation</a>
+    </nav>
+  </div>
+</div>
+
+<main id="top">
+  <header class="hero">
+    <img class="logo" src="static/images/logo.png" alt="NeoAD logo: a smiling blue car wearing sunglasses" width="397" height="479">
+    <h1>Drive Like Humans, Plan Like Machines<span class="sub">An Explicit Sense and Safety Aware Autonomous Driving Framework</span></h1>
+    <p class="authors"><span>Xia Wang</span><span>Ziyan An</span><span>Yuhang Zhang</span><span>Meiyi Ma</span><span>Daniel B. Work</span><span>Jonathan Sprinkle</span></p>
+    <p class="affil">Vanderbilt University, Nashville, TN, USA</p>
+    <div class="pills">
+      <a class="pill" href="https://www.autopilot-cvpr.net/">CVPR 2026 Workshops &middot; AUTOPILOT</a>
+      <span class="pill">Oral Presentation</span>
+      <span class="pill award"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6 2h12v2h3v4a4 4 0 0 1-4 4h-.54A6 6 0 0 1 13 15.92V19h4v3H7v-3h4v-3.08A6 6 0 0 1 7.54 12H7a4 4 0 0 1-4-4V4h3zm0 4H5v2a2 2 0 0 0 1 1.73zm12 0v3.73A2 2 0 0 0 19 8V6z"/></svg>Best Student Paper Award</span>
+    </div>
+    <nav class="buttons" aria-label="Links">
+      <a class="btn" href="https://openaccess.thecvf.com/content/CVPR2026W/AUTOPILOT/papers/Wang_Drive_Like_Humans_Plan_Like_Machines_An_Explicit_Sense_and_CVPRW_2026_paper.pdf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 3.5V8h4.5z"/></svg>Paper</a>
+      <a class="btn" href="https://openaccess.thecvf.com/content/CVPR2026W/AUTOPILOT/supplemental/Wang_Drive_Like_Humans_CVPRW_2026_supplemental.pdf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 3.5V8h4.5zM9 12h6v1.6H9zm0 3.2h6v1.6H9z"/></svg>Supplementary</a>
+      <a class="btn" href="https://openaccess.thecvf.com/content/CVPR2026W/AUTOPILOT/html/Wang_Drive_Like_Humans_Plan_Like_Machines_An_Explicit_Sense_and_CVPRW_2026_paper.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 6.5C10.3 5.2 7.9 4.5 5 4.5c-1 0-2 .1-3 .3v14c1-.2 2-.3 3-.3 2.9 0 5.3.7 7 2 1.7-1.3 4.1-2 7-2 1 0 2 .1 3 .3v-14c-1-.2-2-.3-3-.3-2.9 0-5.3.7-7 2zm-1 11.6c-1.7-.8-3.7-1.1-6-1.1-.4 0-.7 0-1 .1V6.6c.3 0 .7-.1 1-.1 2.3 0 4.3.5 6 1.5zm9-1c-.3-.1-.6-.1-1-.1-2.3 0-4.3.3-6 1.1V8c1.7-1 3.7-1.5 6-1.5.3 0 .7 0 1 .1z"/></svg>Proceedings</a>
+      <a class="btn" href="https://github.com/Summer72Wang/NeoAD">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
+      <a class="btn" href="#citation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h4v5H8.2a2.8 2.8 0 0 0 2.8 2.8V16a5 5 0 0 1-5-5V7a1 1 0 0 1 1-1zm8 0h4v5h-2.8a2.8 2.8 0 0 0 2.8 2.8V16a5 5 0 0 1-5-5V7a1 1 0 0 1 1-1z"/></svg>BibTeX</a>
+    </nav>
+  </header>
+
+  <aside class="award-card" aria-label="Award">
+    <div class="trophy"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6 2h12v2h3v4a4 4 0 0 1-4 4h-.54A6 6 0 0 1 13 15.92V19h4v3H7v-3h4v-3.08A6 6 0 0 1 7.54 12H7a4 4 0 0 1-4-4V4h3zm0 4H5v2a2 2 0 0 0 1 1.73zm12 0v3.73A2 2 0 0 0 19 8V6z"/></svg></div>
+    <div>
+      <strong>Best Student Paper Award &middot; Oral Presentation</strong>
+      <span>3rd AUTOPILOT Workshop (Autonomous Understanding Through Open-world Perception and Integrated Language Models for On-road Tasks) at <a href="https://cvpr.thecvf.com/">CVPR 2026</a>, June 3, 2026, Denver, Colorado. Published in the CVPR 2026 Workshops proceedings, pp. 695&ndash;706.</span>
+    </div>
+  </aside>
+
+  <section aria-labelledby="concept-h">
+    <h2 id="concept-h">Drive like humans, plan like machines</h2>
+    <p class="lead">Human drivers rely on <b style="color:var(--pink)">physical common sense</b>, knowing at a glance which objects and motions matter, and on an embodied <b style="color:var(--sky)">sense of safety and comfort</b>. NeoAD gives a planner a machine version of each, as explicit tokens it can be audited on, and keeps the machine advantage of a bird's-eye-view (BEV) representation.</p>
+    <figure>
+      <a href="static/images/concept.png"><img src="static/images/concept.png" alt="Concept figure: a human driver's physical common sense and embodied safety and comfort sense, next to NeoAD's machine versions: large-model reasoning that highlights salient agents as attention-object tokens, and a robustness map that encodes risk, smoothness and uncertainty." width="2000" height="950"></a>
+      <figcaption>NeoAD mimics physical common sense with large-model reasoning that highlights salient agents, and safety and comfort sense with a robustness map. The name comes from Neo in <i>The Matrix</i>, a symbol of awakening.</figcaption>
+    </figure>
+  </section>
+
+  <section class="abstract" id="abstract" aria-labelledby="abstract-h">
+    <h2 id="abstract-h">Abstract</h2>
+    <p>Humans master driving after only a few trials by blending two complementary faculties: physical common sense, the intuitive grasp of which objects and motions matter in a glance; and safety, comfort awareness, the embodied sense of speed, curvature, and smoothness that guides continuous control. Modern end-to-end (E2E) planners learn such priors only implicitly from data, leaving them fragile under distribution shifts and long-tail events. We introduce NeoAD, an explicit-sense autonomous driving framework that internalizes human-like intuition and safety awareness as first-class, auditable planning tokens. At the same time, autonomous systems possess representational advantages that humans do not, most notably the Bird's-Eye-View (BEV) representation, which provides a global, top-down spatial context ideal for planning. NeoAD integrates human-inspired inductive priors with machine-level computational advantages to achieve safe, robust, and interpretable autonomous planning. NeoAD exhibits strong scaling efficiency with low-resolution BEV inputs, achieving an average L2 error of 0.12, representing a 5&ndash;6&times; improvement over existing baselines. With higher-resolution BEV features, the collision rate approaches zero, establishing state-of-the-art performance in open-loop evaluation on nuScenes while approaching the expert upper bound in closed-loop test.</p>
+  </section>
+
+  <section id="method" aria-labelledby="method-h">
+    <h2 id="method-h">Method</h2>
+    <p class="lead">NeoAD adds two explicit signals to the BEAM features (<b>B</b>EV, <b>E</b>go state, <b>A</b>gents, <b>M</b>ap) and decodes waypoints with a lightweight transformer.</p>
+    <figure class="framed">
+      <a href="static/images/overview.jpg"><img src="static/images/overview.jpg" alt="NeoAD pipeline. Top: the front camera image goes to the Cosmos MLLM, which outputs a physical common-sense JSON, attention objects and filtered attention-object boxes; six-view images, CAN bus, annotations and map go through a BEV backbone to BEAM tokens; a robustness map built from safety-oriented temporal logic and a transformer decoder produce predicted waypoints. Middle: an example Cosmos JSON and the resulting saliency-weighted robustness map. Bottom: the BEAM tokens." width="2200" height="1802" loading="lazy"></a>
+      <figcaption>Overview. Cosmos-Reason1 supplies a machine version of common sense; a robustness map supplies safety awareness; a transformer decoder turns both, with the BEAM features, into waypoints. Click to enlarge.</figcaption>
+    </figure>
+    <ul class="cards">
+      <li class="c1">
+        <span class="tag">Physical common sense</span>
+        <h4>Common-sense attention</h4>
+        <p><a href="https://github.com/nvidia-cosmos/cosmos-reason1">Cosmos-Reason1</a> reads the front-camera keyframe under a strict prompt schema and returns a compact categorical JSON, <i>CS</i> = {<i>S</i>, <i>I</i>, <i>O</i>, <i>X</i>, <i>D</i>}: scene context, infrastructure, attention objects, risk factors and driving recommendations.</p>
+        <p>The attention objects are matched to BEV agents and marked in the agent mask (0 padding, 1 agent, 2 attention object), mimicking a driver's focus of attention.</p>
+      </li>
+      <li class="c2">
+        <span class="tag">Safety &amp; comfort sense</span>
+        <h4>STL robustness map</h4>
+        <p>Directional clearance requirements are written in signal temporal logic:</p>
+        <div class="formula" role="math" aria-label="phi equals always over t1 to t2 of: d front at least delta front, and d left at least delta side, and d right at least delta side, and d rear at least delta rear"><span><i>&phi;</i> = &#9633;<sub>[<i>t</i><sub>1</sub>,<i>t</i><sub>2</sub>]</sub>( <i>d</i><sub>front</sub> &ge; <i>&delta;</i><sub>front</sub></span><span>&ensp;&and; <i>d</i><sub>left</sub> &ge; <i>&delta;</i><sub>side</sub> &and; <i>d</i><sub>right</sub> &ge; <i>&delta;</i><sub>side</sub></span><span>&ensp;&and; <i>d</i><sub>rear</sub> &ge; <i>&delta;</i><sub>rear</sub> )</span></div>
+        <p>Its quantitative robustness, evaluated at every candidate ego position, gives a continuous safety field <i>R</i>(<i>x</i>, <i>y</i>) instead of a binary mask. Attention objects get a weight <i>w</i><sub>att</sub> &gt; 1, and the map is distilled into a robustness token.</p>
+      </li>
+      <li class="c3">
+        <span class="tag">Machine-level planning</span>
+        <h4>Token fusion &amp; decoder</h4>
+        <p>Map and robustness features are projected by small MLPs and gated into the BEV tokens. A planner query built from ego track, recent trajectory and navigation command cross-attends to this memory.</p>
+        <p>A regression head predicts a 6-step (3&nbsp;s) Gaussian trajectory, trained with a masked L1 displacement loss plus collision losses against occupancy and agent boxes.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="results" aria-labelledby="results-h">
+    <h2 id="results-h">Results</h2>
+    <p class="lead">nuScenes, open-loop and NAVSIM-style non-reactive closed-loop evaluation. NeoAD-Tiny uses 50&times;50 BEV features; NeoAD-Base uses 200&times;200.</p>
+    <ul class="highlights">
+      <li><span class="num">0.12&nbsp;m <span class="vs">avg L2</span></span><span class="what">NeoAD-Tiny, against 0.65&nbsp;m for VAD-Tiny and 0.77&nbsp;m for UniAD-Tiny: a 5&ndash;6&times; reduction.</span></li>
+      <li><span class="num">0.00% <span class="vs">collisions</span></span><span class="what">NeoAD-Base at the 1, 2 and 3&nbsp;s horizons (open loop).</span></li>
+      <li><span class="num">0.94 <span class="vs">vs. 0.95 expert</span></span><span class="what">Closed-loop driving score, the highest of the tested planners, with the highest no-collision rate (0.97).</span></li>
+      <li><span class="num">10% <span class="vs">of the data</span></span><span class="what">is enough for NeoAD-Tiny (0.16&nbsp;m avg L2) to beat UniAD and VAD trained on all of it.</span></li>
+    </ul>
+
+    <h3>Open-loop planning on nuScenes</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th rowspan="2">Planner</th><th colspan="4">L2 error (m) &darr;</th><th colspan="4">Collision rate (%) &darr;</th></tr>
+          <tr><th>1s</th><th>2s</th><th>3s</th><th>Avg</th><th>1s</th><th>2s</th><th>3s</th><th>Avg</th></tr>
+        </thead>
+        <tbody>
+          <tr class="group"><td colspan="9">Learning-based</td></tr>
+          <tr><td>UniAD-Tiny</td><td>0.32</td><td>0.71</td><td>1.29</td><td>0.77</td><td>0.70</td><td>0.37</td><td>0.86</td><td>0.64</td></tr>
+          <tr><td>VAD-Tiny</td><td>0.36</td><td>0.62</td><td>0.96</td><td>0.65</td><td>0.07</td><td>0.19</td><td>0.39</td><td>0.25</td></tr>
+          <tr><td>SparseAD</td><td>0.15</td><td>0.31</td><td>0.56</td><td>0.34</td><td>0.00</td><td>0.04</td><td>0.15</td><td>0.06</td></tr>
+          <tr><td>SSR</td><td>0.18</td><td>0.36</td><td>0.63</td><td>0.39</td><td>0.01</td><td>0.04</td><td>0.12</td><td>0.06</td></tr>
+          <tr class="group"><td colspan="9">Language-enhanced</td></tr>
+          <tr><td>Reasoning-VLA</td><td>0.05</td><td>0.19</td><td>0.41</td><td>0.22</td><td>0.02</td><td>0.06</td><td>0.13</td><td>0.07</td></tr>
+          <tr><td>FasionAD++</td><td>0.13</td><td>0.26</td><td>0.45</td><td>0.28</td><td>0.05</td><td>0.08</td><td>0.15</td><td>0.09</td></tr>
+          <tr class="group"><td colspan="9">World model</td></tr>
+          <tr><td>DriveDreamer</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>0.29</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>0.15</td></tr>
+          <tr><td>EMMA</td><td>0.14</td><td>0.29</td><td>0.54</td><td>0.32</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+          <tr class="group"><td colspan="9">Ours</td></tr>
+          <tr class="ours"><td>NeoAD-Tiny</td><td class="best">0.04</td><td class="best">0.11</td><td class="best">0.21</td><td class="best">0.12</td><td>0.02</td><td>0.02</td><td>0.22</td><td>0.08</td></tr>
+          <tr class="ours"><td>NeoAD-Base</td><td>0.13</td><td>0.28</td><td>0.44</td><td>0.28</td><td class="best">0.00</td><td class="best">0.00</td><td class="best">0.00</td><td class="best">0.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote">Selected rows: UniAD and VAD, plus the two planners with the lowest average L2 in each category. Underlined: best in the full table.</p>
+    <details>
+      <summary>Show the full comparison (Table 3 of the paper)</summary>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th rowspan="2">Planner</th><th colspan="4">L2 error (m) &darr;</th><th colspan="4">Collision rate (%) &darr;</th></tr>
+            <tr><th>1s</th><th>2s</th><th>3s</th><th>Avg</th><th>1s</th><th>2s</th><th>3s</th><th>Avg</th></tr>
+          </thead>
+          <tbody>
+            <tr class="group"><td colspan="9">Learning-based planners</td></tr>
+            <tr><td>ST-P3</td><td>1.33</td><td>2.11</td><td>2.90</td><td>2.11</td><td>0.23</td><td>0.62</td><td>1.27</td><td>0.71</td></tr>
+            <tr><td>AD-MLP</td><td>0.23</td><td>0.58</td><td>1.18</td><td>0.66</td><td>0.00</td><td>0.14</td><td>0.70</td><td>0.28</td></tr>
+            <tr><td>UniAD-Tiny</td><td>0.32</td><td>0.71</td><td>1.29</td><td>0.77</td><td>0.70</td><td>0.37</td><td>0.86</td><td>0.64</td></tr>
+            <tr><td>UniAD-Base</td><td>0.48</td><td>0.96</td><td>1.65</td><td>1.03</td><td>0.13</td><td>0.20</td><td>0.53</td><td>0.29</td></tr>
+            <tr><td>VAD-Tiny</td><td>0.36</td><td>0.62</td><td>0.96</td><td>0.65</td><td>0.07</td><td>0.19</td><td>0.39</td><td>0.25</td></tr>
+            <tr><td>VAD-Base</td><td>0.41</td><td>0.70</td><td>1.05</td><td>0.72</td><td>0.07</td><td>0.17</td><td>0.41</td><td>0.22</td></tr>
+            <tr><td>TOKEN</td><td>0.26</td><td>0.70</td><td>1.46</td><td>0.81</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+            <tr><td>BEV-Planner</td><td>0.30</td><td>0.52</td><td>0.83</td><td>0.55</td><td>0.10</td><td>0.37</td><td>1.30</td><td>0.59</td></tr>
+            <tr><td>SparseAD</td><td>0.15</td><td>0.31</td><td>0.56</td><td>0.34</td><td>0.00</td><td>0.04</td><td>0.15</td><td>0.06</td></tr>
+            <tr><td>SSR</td><td>0.18</td><td>0.36</td><td>0.63</td><td>0.39</td><td>0.01</td><td>0.04</td><td>0.12</td><td>0.06</td></tr>
+            <tr><td>LAW</td><td>0.24</td><td>0.46</td><td>0.76</td><td>0.49</td><td>0.08</td><td>0.10</td><td>0.39</td><td>0.19</td></tr>
+            <tr><td>DiffusionDrive</td><td>0.27</td><td>0.54</td><td>0.90</td><td>0.57</td><td>0.03</td><td>0.05</td><td>0.16</td><td>0.08</td></tr>
+            <tr><td>DriveTransformer</td><td>0.19</td><td>0.34</td><td>0.66</td><td>0.40</td><td>0.03</td><td>0.10</td><td>0.21</td><td>0.11</td></tr>
+            <tr><td>GaussianAD</td><td>0.40</td><td>0.64</td><td>0.88</td><td>0.64</td><td>0.09</td><td>0.38</td><td>0.81</td><td>0.42</td></tr>
+            <tr><td>GenAD</td><td>0.36</td><td>0.83</td><td>1.55</td><td>0.91</td><td>0.06</td><td>0.23</td><td>1.00</td><td>0.43</td></tr>
+            <tr class="group"><td colspan="9">Language-enhanced planners</td></tr>
+            <tr><td>PARA-Drive</td><td>0.26</td><td>0.59</td><td>1.12</td><td>0.66</td><td>0.00</td><td>0.12</td><td>0.65</td><td>0.26</td></tr>
+            <tr><td>PARA-Drive+</td><td>0.20</td><td>0.52</td><td>1.04</td><td>0.59</td><td>0.00</td><td>0.09</td><td>0.49</td><td>0.19</td></tr>
+            <tr><td>DriveVLM</td><td>0.18</td><td>0.34</td><td>0.68</td><td>0.40</td><td>0.10</td><td>0.22</td><td>0.45</td><td>0.26</td></tr>
+            <tr><td>DriveVLM-Dual</td><td>0.15</td><td>0.29</td><td>0.48</td><td>0.31</td><td>0.05</td><td>0.08</td><td>0.17</td><td>0.10</td></tr>
+            <tr><td>VLP</td><td>0.26</td><td>0.47</td><td>0.78</td><td>0.50</td><td>0.12</td><td>0.17</td><td>0.42</td><td>0.24</td></tr>
+            <tr><td>OmniDrive</td><td>0.40</td><td>0.80</td><td>1.32</td><td>0.84</td><td>0.04</td><td>0.46</td><td>2.32</td><td>0.94</td></tr>
+            <tr><td>DiMA-Tiny</td><td>0.19</td><td>0.51</td><td>1.06</td><td>0.59</td><td>0.00</td><td>0.06</td><td>0.16</td><td>0.08</td></tr>
+            <tr><td>DiMA-Base</td><td>0.18</td><td>0.48</td><td>1.01</td><td>0.56</td><td>0.00</td><td>0.05</td><td>0.16</td><td>0.07</td></tr>
+            <tr><td>DiMA-Dual+</td><td>0.18</td><td>0.50</td><td>1.03</td><td>0.57</td><td>0.00</td><td>0.05</td><td>0.16</td><td>0.08</td></tr>
+            <tr><td>OmniScene</td><td>0.28</td><td>0.53</td><td>0.91</td><td>0.57</td><td>0.00</td><td>0.04</td><td>0.19</td><td>0.08</td></tr>
+            <tr><td>Agent-Driver</td><td>0.16</td><td>0.34</td><td>0.61</td><td>0.37</td><td>0.02</td><td>0.07</td><td>0.18</td><td>0.09</td></tr>
+            <tr><td>RAG-Driver</td><td>0.34</td><td>0.37</td><td>0.69</td><td>0.40</td><td>0.01</td><td>0.05</td><td>0.26</td><td>0.10</td></tr>
+            <tr><td>OpenDriveVLA</td><td>0.14</td><td>0.30</td><td>0.55</td><td>0.33</td><td>0.02</td><td>0.07</td><td>0.22</td><td>0.10</td></tr>
+            <tr><td>Drive-R1</td><td>0.14</td><td>0.28</td><td>0.50</td><td>0.31</td><td>0.02</td><td>0.06</td><td>0.19</td><td>0.09</td></tr>
+            <tr><td>VLM-E2E</td><td>0.28</td><td>0.50</td><td>0.80</td><td>0.53</td><td>0.01</td><td>0.06</td><td>0.20</td><td>0.09</td></tr>
+            <tr><td>FasionAD++</td><td>0.13</td><td>0.26</td><td>0.45</td><td>0.28</td><td>0.05</td><td>0.08</td><td>0.15</td><td>0.09</td></tr>
+            <tr><td>dVLM-AD</td><td>0.15</td><td>0.40</td><td>0.68</td><td>0.41</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+            <tr><td>FastDriveVLA</td><td>0.14</td><td>0.29</td><td>0.54</td><td>0.33</td><td>0.00</td><td>0.18</td><td>0.70</td><td>0.29</td></tr>
+            <tr><td>Reasoning-VLA</td><td>0.05</td><td>0.19</td><td>0.41</td><td>0.22</td><td>0.02</td><td>0.06</td><td>0.13</td><td>0.07</td></tr>
+            <tr class="group"><td colspan="9">World model planners</td></tr>
+            <tr><td>EMMA</td><td>0.14</td><td>0.29</td><td>0.54</td><td>0.32</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+            <tr><td>OccWorld</td><td>0.43</td><td>1.08</td><td>1.99</td><td>1.17</td><td>0.07</td><td>0.38</td><td>1.35</td><td>0.60</td></tr>
+            <tr><td>Drive-OccWorld</td><td>0.25</td><td>0.44</td><td>0.72</td><td>0.47</td><td>0.03</td><td>0.08</td><td>0.22</td><td>0.11</td></tr>
+            <tr><td>Drive-WM</td><td>0.43</td><td>0.77</td><td>1.20</td><td>0.80</td><td>0.10</td><td>0.21</td><td>0.48</td><td>0.26</td></tr>
+            <tr><td>World4Drive</td><td>0.23</td><td>0.47</td><td>0.81</td><td>0.50</td><td>0.02</td><td>0.12</td><td>0.33</td><td>0.16</td></tr>
+            <tr><td>DriveDreamer</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>0.29</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>0.15</td></tr>
+            <tr class="group"><td colspan="9">Ours</td></tr>
+            <tr class="ours"><td>NeoAD-Tiny</td><td class="best">0.04</td><td class="best">0.11</td><td class="best">0.21</td><td class="best">0.12</td><td>0.02</td><td>0.02</td><td>0.22</td><td>0.08</td></tr>
+            <tr class="ours"><td>NeoAD-Base</td><td>0.13</td><td>0.28</td><td>0.44</td><td>0.28</td><td class="best">0.00</td><td class="best">0.00</td><td class="best">0.00</td><td class="best">0.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <h3>Scaling with training data and BEV resolution</h3>
+    <figure class="framed">
+      <a href="static/images/scaling.png"><img src="static/images/scaling.png" alt="Two line charts over training data fraction (10, 20, 50, 100 percent). Average L2 error: NeoAD is lowest at both BEV resolutions, about 0.12 to 0.16 m at 50 by 50 and 0.28 to 0.43 m at 200 by 200, against 0.65 to 1.78 m for UniAD and VAD. Average collision rate: NeoAD base stays at 0 percent, NeoAD tiny between 0.07 and 0.19 percent." width="1785" height="633" loading="lazy"></a>
+      <figcaption>Average L2 error and collision rate of UniAD, VAD and NeoAD trained on 10&ndash;100% of nuScenes, with 50&times;50 (dashed) and 200&times;200 (solid) BEV features. Higher BEV resolution lowers collisions and raises L2 for every planner.</figcaption>
+    </figure>
+
+    <div class="two">
+      <div>
+        <h3>Closed-loop evaluation</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Method</th><th>NC&nbsp;&uarr;</th><th>DAC&nbsp;&uarr;</th><th>TTC&nbsp;&uarr;</th><th>EP&nbsp;&uarr;</th><th>Comf&nbsp;&uarr;</th><th>Score&nbsp;&uarr;</th></tr></thead>
+            <tbody>
+              <tr class="ref"><td>Expert replay</td><td>0.93</td><td>1.00</td><td>0.86</td><td>1.00</td><td>0.96</td><td>0.95</td></tr>
+              <tr><td>Constant velocity</td><td>0.86</td><td>1.00</td><td>1.00</td><td>0.00</td><td>1.00</td><td>0.71</td></tr>
+              <tr><td>Constant accel.</td><td>0.86</td><td>1.00</td><td>1.00</td><td>0.00</td><td>1.00</td><td>0.71</td></tr>
+              <tr><td>Centerline</td><td>0.90</td><td>1.00</td><td>0.82</td><td>0.96</td><td>0.85</td><td>0.92</td></tr>
+              <tr><td>Car-following</td><td>0.85</td><td>0.93</td><td>0.96</td><td>0.18</td><td>1.00</td><td>0.73</td></tr>
+              <tr class="ours"><td>NeoAD-Tiny</td><td>0.97</td><td>0.98</td><td>0.83</td><td>1.00</td><td>0.75</td><td>0.94</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tnote">NAVSIM-style non-reactive simulation on 850 nuScenes scenes, 3&nbsp;s horizon: no collision (NC), drivable-area compliance (DAC), time to collision (TTC), ego progress (EP), comfort.</p>
+      </div>
+      <div>
+        <h3>Ablation: both components help</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th rowspan="2">Variant</th><th rowspan="2">Cosmos</th><th rowspan="2">Robust.</th><th colspan="2">Open loop</th><th colspan="3">Closed loop</th></tr>
+              <tr><th>L2</th><th>Coll.</th><th>NC</th><th>EP</th><th>Score</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>A</td><td>&times;</td><td>&times;</td><td>0.12</td><td>0.26</td><td>0.93</td><td>0.63</td><td>0.85</td></tr>
+              <tr><td>B</td><td>&check;</td><td>&times;</td><td>0.12</td><td>0.20</td><td>0.95</td><td>0.96</td><td>0.92</td></tr>
+              <tr><td>C</td><td>&times;</td><td>&check;</td><td>0.12</td><td>0.16</td><td>0.90</td><td>0.79</td><td>0.87</td></tr>
+              <tr class="ours"><td>D (NeoAD)</td><td>&check;</td><td>&check;</td><td>0.12</td><td>0.08</td><td>0.97</td><td>1.00</td><td>0.94</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tnote">NeoAD-Tiny. Average L2 (m) and collision rate (%) over 1&ndash;3&nbsp;s. Cosmos attention mainly raises progress and score; the robustness map mainly lowers collisions; together they do best.</p>
+      </div>
+    </div>
+
+    <h3>Scenario-wise evaluation</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th rowspan="2">Scenario</th><th colspan="4">L2 error (m) &darr;</th><th colspan="4">Collision rate (%) &darr;</th></tr>
+          <tr><th>1s</th><th>2s</th><th>3s</th><th>Avg</th><th>1s</th><th>2s</th><th>3s</th><th>Avg</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Car-following</td><td>0.04</td><td>0.11</td><td>0.21</td><td>0.12</td><td>0.25</td><td>0.37</td><td>0.56</td><td>0.39</td></tr>
+          <tr><td>Hard brake</td><td>0.04</td><td>0.11</td><td>0.21</td><td>0.12</td><td>0.20</td><td>0.38</td><td>0.55</td><td>0.38</td></tr>
+          <tr><td>Left turn</td><td>0.04</td><td>0.10</td><td>0.20</td><td>0.11</td><td>0.40</td><td>0.54</td><td>0.54</td><td>0.49</td></tr>
+          <tr><td>Right turn</td><td>0.04</td><td>0.11</td><td>0.21</td><td>0.12</td><td>0.10</td><td>0.19</td><td>0.57</td><td>0.29</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote">NeoAD-Tiny. L2 error stays flat across scenarios; left turns, with more cross traffic, have the highest collision rate.</p>
+    <p class="tnote">As the paper notes, near-zero open-loop collision rates reflect conservative planning and the sparsity of the dataset rather than perfect safety; rare and safety-critical cases need dedicated benchmarks and interactive closed-loop simulation.</p>
+  </section>
+
+  <section id="qualitative" aria-labelledby="qual-h">
+    <h2 id="qual-h">Qualitative results</h2>
+    <figure class="framed">
+      <a href="static/images/waypoints.jpg"><img src="static/images/waypoints.jpg" alt="Six BEV scenes with the ego vehicle, ground-truth trajectory and NeoAD's predicted trajectory: straight driving in a parking lot, turning at an intersection behind a lead vehicle, waiting for pedestrians to cross, handling a cut-in vehicle, passing pedestrians and a parked car, and decelerating before an intersection." width="2000" height="1418" loading="lazy"></a>
+      <figcaption>Predicted waypoints (pink) against ground truth (green): NeoAD yields to pedestrians, slows earlier than the human driver for a cut-in, and leaves extra lateral clearance near pedestrians and parked cars.</figcaption>
+    </figure>
+    <figure class="framed gap">
+      <a href="static/images/cosmos_attention.jpg"><img src="static/images/cosmos_attention.jpg" alt="Six nuScenes camera views with 3D boxes; Cosmos labels a vehicle ahead as the attention agent, and the same agent appears with a stronger red robustness contour on the BEV robustness map next to the ego vehicle." width="2400" height="680" loading="lazy"></a>
+      <figcaption>Cosmos identifies the attention agent in the camera views, and it is carried into the robustness map with a stronger contour.</figcaption>
+    </figure>
+    <figure class="framed gap">
+      <a href="static/images/robustness_maps.jpg"><img src="static/images/robustness_maps.jpg" alt="Three scenes, five time steps each, of the robustness map: blue is safe, red is unsafe; attention agents carry larger red contours as they move in front of the ego vehicle." width="2000" height="1372" loading="lazy"></a>
+      <figcaption>Robustness maps over five time steps in three scenes: the map highlights attention agents as they move in front of the ego vehicle.</figcaption>
+    </figure>
+  </section>
+
+  <section id="code" aria-labelledby="code-h">
+    <h2 id="code-h">Code</h2>
+    <p class="lead">NeoAD builds on BEVFormer and UniAD (mmdetection3d) and uses <a href="https://github.com/nvidia-cosmos/cosmos-reason1">Cosmos-Reason1</a> in a separate environment.</p>
+    <ol class="steps">
+      <li><b>Install</b> the <code>neoad</code> and <code>cosmos-reason1</code> environments: <a href="https://github.com/Summer72Wang/NeoAD/blob/main/docs/install.md">docs/install.md</a></li>
+      <li><b>Prepare</b> nuScenes v1.0, the CAN bus expansion and BEVFormer checkpoints: <a href="https://github.com/Summer72Wang/NeoAD/blob/main/docs/prepare_dataset.md">docs/prepare_dataset.md</a></li>
+      <li><b>Extract</b> Cosmos responses, attention-object annotations, BEAM features (<a href="https://github.com/Summer72Wang/NeoAD/blob/main/docs/BEAM_FEATURES.md">format</a>) and robustness tokens, then <b>train and evaluate</b> NeoAD-Tiny or NeoAD-Base, the scenario splits and the ablations: <a href="https://github.com/Summer72Wang/NeoAD/blob/main/docs/getting_started.md">docs/getting_started.md</a></li>
+    </ol>
+    <p class="tnote" style="text-align:center">With precomputed features, NeoAD-Tiny trains in about 25&nbsp;s per epoch (about 20 minutes for 50 epochs) on 8 RTX 4090 GPUs; NeoAD-Base takes about 4 minutes per epoch.</p>
+  </section>
+
+  <section id="citation" aria-labelledby="bib-h">
+    <h2 id="bib-h">Citation</h2>
+    <div class="bib">
+      <button class="copy" type="button" onclick="navigator.clipboard.writeText(document.getElementById('bibtex').innerText).then(()=>{this.textContent='Copied';setTimeout(()=>this.textContent='Copy',1500)})">Copy</button>
+<pre id="bibtex">@InProceedings{Wang_2026_CVPR,
+    author    = {Wang, Xia and An, Ziyan and Zhang, Yuhang and Ma, Meiyi and Work, Daniel B. and Sprinkle, Jonathan},
+    title     = {Drive Like Humans, Plan Like Machines: An Explicit Sense and Safety Aware Autonomous Driving Framework},
+    booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops},
+    month     = {June},
+    year      = {2026},
+    pages     = {695-706}
+}</pre>
+    </div>
+  </section>
+
+  <section aria-labelledby="ack-h">
+    <h2 id="ack-h">Acknowledgements</h2>
+    <div class="ack">
+      <p>This work was supported in part by the National Science Foundation (NSF) under Grant Nos. 2151500, 2434400, 2135579, and 2443803; by the United States Department of Transportation (USDOT) under Grant No. 693JJ22140000Z44ATNREG3202; and by the Lacy-Fischer Interdisciplinary Research Grant (PI: Xia Wang).</p>
+      <p class="fine">Any opinions, findings, and conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the National Science Foundation.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  NeoAD &middot; CVPR 2026 Workshops (AUTOPILOT) &middot; <a href="https://github.com/Summer72Wang/NeoAD">Code on GitHub</a> &middot; This page is in the repository's <code>docs/</code> folder.
+</footer>
+</body>
+</html>
