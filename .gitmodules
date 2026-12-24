@@ -1,0 +1,3 @@
+[submodule "cosmos-reason1"]
+	path = cosmos-reason1
+	url = https://github.com/nvidia-cosmos/cosmos-reason1.git
