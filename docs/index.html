@@ -168,7 +168,7 @@
   details > summary::before { content: "\25B8"; display: inline-block; margin-right: 8px; transition: transform .15s ease; }
   details[open] > summary::before { transform: rotate(90deg); }
   details .table-wrap { border: none; border-top: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius); margin: 0; }
-  .two { display: grid; gap: 8px; grid-template-columns: 1fr; }
+  .two { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
 
   .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
   .steps li { counter-increment: s; position: relative; padding: 12px 16px 12px 54px; background: var(--wash); border: 1px solid var(--line); border-radius: var(--radius); }
@@ -192,7 +192,7 @@
     body { font-size: 16px; }
     .abstract p { text-align: left; }
     .award-card { flex-direction: column; text-align: center; }
-    .two { grid-template-columns: 1fr; }
+    .two { grid-template-columns: minmax(0, 1fr); }
     .topbar nav { gap: 14px; }
   }
 </style>
